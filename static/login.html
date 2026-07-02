@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>登录 | 遥感建模Web工作台</title>
+    <link rel="stylesheet" href="/static/login.css?v=20260605-login6" />
+  </head>
+  <body>
+    <div class="page-orbit" aria-hidden="true"></div>
+    <main class="login-shell">
+      <section class="login-visual" aria-hidden="true">
+        <canvas id="loginScene" class="login-scene"></canvas>
+        <div class="satellite-fleet">
+          <img class="satellite-photo satellite-one" src="/static/assets/sentinel-1.webp" alt="" />
+          <img class="satellite-photo satellite-two" src="/static/assets/sentinel-2.webp" alt="" />
+        </div>
+        <div class="orbit-card">
+          <div class="orbit-mark">
+            <span></span>
+          </div>
+          <div>
+            <strong>Research Remote Sensing</strong>
+            <p>Script · Satellite · Result · Model</p>
+          </div>
+        </div>
+        <div class="map-preview">
+          <img class="login-china-boundary" src="/static/assets/china-dashboard-preview.png" alt="" />
+          <canvas id="loginChinaMap" class="login-china-map"></canvas>
+          <span class="point north">北疆区域</span>
+          <span class="point hetao">河套灌区</span>
+          <span class="point anyang">安阳区域</span>
+        </div>
+        <div class="mission-ribbon">
+          <span>Sentinel-2 MSI</span>
+          <span>Landsat OLI</span>
+          <span>NDVI / R-NDVI</span>
+          <span>GeoTIFF</span>
+        </div>
+        <div class="spectral-card">
+          <div class="spectral-title">Spectral Signature</div>
+          <div class="spectral-curve">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="spectral-axis"><span>RED</span><span>NIR</span><span>SWIR</span></div>
+        </div>
+        <div class="telemetry-panel">
+          <span>Orbit Window</span>
+          <strong>10:30 - 11:08</strong>
+          <em>Cloud &lt; 20% · L2A Ready</em>
+        </div>
+        <div class="coverage-panel">
+          <span>AOI Coverage</span>
+          <strong>3 Regions</strong>
+          <em>North Xinjiang · Hetao · Anyang</em>
+        </div>
+      </section>
+
+      <section class="login-panel">
+        <div class="login-title">
+          <span class="eyebrow">SECURE LOCAL WORKBENCH</span>
+          <h1>遥感建模 Web 工作台</h1>
+          <p>登录后进入脚本运行、卫星数据下载、成果管理与源码编辑工作区。</p>
+        </div>
+
+        <form id="loginForm" class="login-form">
+          <label>
+            <span>账号</span>
+            <input id="loginUsername" autocomplete="username" placeholder="请输入账号" />
+          </label>
+          <label>
+            <span>密码</span>
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="请输入密码" />
+          </label>
+          <button id="loginBtn" type="submit">登录工作台</button>
+          <p id="loginStatus" class="login-status" aria-live="polite"></p>
+        </form>
+
+        <div class="login-footnote">
+          <span>本地会话保护</span>
+          <span>8 小时有效</span>
+          <span>不保存密码</span>
+        </div>
+        <div class="login-system-stack" aria-hidden="true">
+          <div>
+            <span>Workspace Mode</span>
+            <strong>Local Secure</strong>
+          </div>
+          <div>
+            <span>Data Pipeline</span>
+            <strong>Search · Download · Model</strong>
+          </div>
+          <div>
+            <span>Result Center</span>
+            <strong>GeoTIFF · Figure · Report</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="/static/login.js?v=20260605-login6"></script>
+  </body>
+</html>

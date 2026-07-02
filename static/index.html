@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>遥感建模 Web 工作台</title>
+    <link rel="stylesheet" href="/static/styles.css?v=20260528-result-entry" />
+    <link rel="stylesheet" href="/static/pro-layout.css?v=20260528-pro2" />
+    <link rel="stylesheet" href="/static/pro-polish.css?v=20260604-polish3" />
+    <link rel="stylesheet" href="/static/clean-console.css?v=20260604-clean1" />
+    <link rel="stylesheet" href="/static/research-workbench.css?v=20260604-research1" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 80 80" aria-hidden="true">
+            <defs>
+              <linearGradient id="orbitGradient" x1="0" x2="1">
+                <stop offset="0" stop-color="#38bdf8" />
+                <stop offset="1" stop-color="#12d6c5" />
+              </linearGradient>
+            </defs>
+            <circle cx="40" cy="40" r="18" fill="#0b2138" stroke="url(#orbitGradient)" stroke-width="2" />
+            <ellipse cx="40" cy="40" rx="34" ry="12" fill="none" stroke="url(#orbitGradient)" stroke-width="2" transform="rotate(-24 40 40)" />
+            <rect x="34" y="30" width="12" height="20" rx="3" fill="#d7e8ff" />
+            <rect x="18" y="33" width="14" height="7" rx="2" fill="#38bdf8" />
+            <rect x="48" y="40" width="14" height="7" rx="2" fill="#12d6c5" />
+          </svg>
+          <div>
+            <h1>遥感建模 Web 工作台</h1>
+            <p id="envLine">正在连接本地服务...</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="refreshBtn" class="ghost-btn">刷新脚本</button>
+          <button id="openResultsBtn" class="ghost-btn">成果管理</button>
+          <button id="openSatelliteBtn" class="primary-btn">卫星数据下载</button>
+          <button id="logoutBtn" class="ghost-btn">退出登录</button>
+        </div>
+      </header>
+
+      <section class="signal-strip" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <strong id="signalText">SYSTEM ONLINE</strong>
+      </section>
+
+      <section class="metrics">
+        <article><span>脚本总数</span><strong id="metricTotal">0</strong></article>
+        <article><span>当前显示</span><strong id="metricVisible">0</strong></article>
+        <article><span>运行任务</span><strong id="metricJobs">0</strong></article>
+        <article><span>固定路径</span><strong id="metricPaths">0</strong></article>
+        <article><span>流程就绪</span><strong id="mapReadiness">87%</strong></article>
+      </section>
+
+      <section class="mission-map">
+        <div class="map-header">
+          <div>
+            <span class="eyebrow">CHINA REMOTE SENSING COMMAND</span>
+            <h2>农业卫星遥感数据处理平台</h2>
+            <p>基于 GS(2024)0650 标准行政区划边界，聚合脚本运行、数据下载和结果管理。</p>
+          </div>
+          <div class="map-badge">GS(2024)0650 标准边界</div>
+        </div>
+        <div class="map-stage">
+          <canvas id="missionMap" aria-label="动态遥感任务地图"></canvas>
+          <div class="map-legend" id="mapLegend"></div>
+        </div>
+      </section>
+
+      <main class="workspace-grid">
+        <aside class="sidebar">
+          <div class="panel-title">
+            <span>模块导航</span>
+            <small id="moduleCount">0 个脚本</small>
+          </div>
+          <input id="moduleSearch" class="search-input" placeholder="搜索脚本、依赖、标签..." />
+          <div id="categoryList" class="category-list"></div>
+          <div id="moduleList" class="module-list"></div>
+        </aside>
+
+        <section class="main-panel">
+          <div class="module-header">
+            <div>
+              <h2 id="moduleTitle">请选择脚本</h2>
+              <p id="moduleDesc">左侧选择一个模块后，可以运行、编辑源码、查看依赖和日志。</p>
+            </div>
+            <div class="module-state"><span id="statusDot"></span><strong id="moduleStatus">待命</strong></div>
+          </div>
+
+          <nav class="tabs">
+            <button class="tab active" data-tab="run">运行中心</button>
+            <button class="tab" data-tab="source">源码编辑</button>
+            <button class="tab" data-tab="profile">脚本画像</button>
+            <button class="tab" data-tab="satellite">卫星数据</button>
+            <button class="tab" data-tab="results">成果中心</button>
+            <button class="tab" data-tab="manage">系统管理</button>
+          </nav>
+
+          <section id="tab-run" class="tab-page active">
+            <div class="form-grid">
+              <label>高级追加参数<input id="runArgs" placeholder="例如 --input data.csv --out results" /></label>
+              <label>运行目录<input id="runCwd" /></label>
+            </div>
+            <div class="parameter-panel">
+              <div class="panel-title">
+                <span>参数面板</span>
+                <small id="paramHint">选择脚本后自动匹配模板</small>
+              </div>
+              <div class="param-grid">
+                <label>参数模板
+                  <select id="paramTemplate">
+                    <option value="auto">自动识别</option>
+                    <option value="off">不追加参数</option>
+                    <option value="generic">通用 argparse</option>
+                    <option value="texture">纹理 / PCA 任务</option>
+                    <option value="satellite">卫星数据任务</option>
+                  </select>
+                </label>
+                <label>输入影像 / 数据<input id="paramInput" placeholder="GeoTIFF、CSV 或数据目录" /></label>
+                <label>输出目录<input id="paramOutput" placeholder="建议使用有写入权限的 _outputs 目录" /></label>
+                <label class="aoi-field">研究区 / AOI
+                  <input id="paramAoi" placeholder="行政区、矢量路径、经纬度范围或导入后的 shp 路径" />
+                  <div class="aoi-upload-row">
+                    <input id="aoiFileInput" class="file-hidden" type="file" multiple accept=".shp,.shx,.dbf,.prj,.cpg,.qmd,.zip,.geojson,.json" />
+                    <button id="uploadAoiBtn" class="tiny-btn" type="button">导入 shp 边界</button>
+                    <span id="aoiUploadStatus">支持同名 .shp/.shx/.dbf/.prj</span>
+                  </div>
+                </label>
+                <label>日期 / 年份<input id="paramDate" placeholder="例如 2024 或 2024-04-27" /></label>
+                <label>窗口大小<input id="paramWin" type="number" min="3" step="2" placeholder="例如 11" /></label>
+                <label>主成分数<input id="paramComponents" type="number" min="1" max="20" placeholder="例如 3" /></label>
+              </div>
+            </div>
+            <div class="command-box">
+              <div class="box-title">命令预览</div>
+              <pre id="commandPreview">等待选择脚本...</pre>
+            </div>
+            <div class="button-row">
+              <button id="runBtn" class="primary-btn">运行当前模块</button>
+              <button id="stopBtn" class="danger-btn">停止任务</button>
+              <button id="depsBtn" class="ghost-btn">检查依赖</button>
+              <button id="copyCommandBtn" class="ghost-btn">复制命令</button>
+            </div>
+            <div class="split">
+              <div class="mini-panel">
+                <div class="box-title">任务列表</div>
+                <div id="jobList" class="job-list"></div>
+              </div>
+              <div class="mini-panel">
+                <div class="box-title">依赖状态</div>
+                <pre id="dependencyBox">等待检查...</pre>
+              </div>
+            </div>
+          </section>
+
+          <section id="tab-source" class="tab-page">
+            <div class="source-toolbar">
+              <input id="sourceSearch" placeholder="查找源码..." />
+              <button id="findPrevBtn" class="ghost-btn">上一个</button>
+              <button id="findNextBtn" class="ghost-btn">下一个</button>
+              <input id="gotoLine" placeholder="行号" />
+              <button id="gotoBtn" class="ghost-btn">跳转</button>
+              <span id="sourceStatus">未加载</span>
+            </div>
+            <div class="path-tools">
+              <input id="oldPath" placeholder="旧路径" />
+              <input id="newPath" placeholder="新路径" />
+              <button id="replacePathBtn" class="ghost-btn">替换路径</button>
+              <button id="saveSourceBtn" class="primary-btn">保存源码</button>
+            </div>
+            <textarea id="sourceEditor" spellcheck="false"></textarea>
+          </section>
+
+          <section id="tab-profile" class="tab-page">
+            <div id="profileCards" class="profile-grid"></div>
+          </section>
+
+          <section id="tab-satellite" class="tab-page">
+            <div class="satellite-layout">
+              <div class="satellite-command-panel">
+                <div class="panel-title"><span>下载任务规划</span><small>CDSE Sentinel-2 完整产品包</small></div>
+                <div class="cdse-login-panel">
+                  <label>Copernicus 账号
+                    <input id="cdseUsername" autocomplete="username" />
+                  </label>
+                  <label>密码
+                    <input id="cdsePassword" type="password" autocomplete="current-password" placeholder="仅用于换取本次 access token" />
+                  </label>
+                  <label>2FA 验证码
+                    <input id="cdseTotp" inputmode="numeric" autocomplete="one-time-code" placeholder="未开启可留空" />
+                  </label>
+                  <button id="cdseLoginBtn" class="primary-btn" type="button">登录 CDSE</button>
+                  <span id="cdseStatus">未登录</span>
+                </div>
+                <div class="cdse-help">若提示 invalid_grant，请确认邮箱已验证、感叹号为英文半角；若账号启用了两步验证，请填写 2FA 验证码。这里不会保存密码。</div>
+                <div class="satellite-form-grid">
+                  <label>数据源
+                    <select id="providerSelect"></select>
+                  </label>
+                  <label>时间模板
+                    <select id="datePresetSelect">
+                      <option value="growing-season">北疆生长季（05-01 至 09-30）</option>
+                      <option value="spring">春季返青期（04-01 至 05-31）</option>
+                      <option value="summer">夏季旺长期（06-01 至 08-31）</option>
+                      <option value="autumn">秋季成熟期（09-01 至 10-31）</option>
+                      <option value="last-30">最近 30 天</option>
+                      <option value="custom">自定义时间</option>
+                    </select>
+                  </label>
+                  <label>开始日期
+                    <input id="startDate" type="date" />
+                  </label>
+                  <label>结束日期
+                    <input id="endDate" type="date" />
+                  </label>
+                  <label>区域方式
+                    <select id="aoiModeSelect">
+                      <option value="shp">导入 SHP 边界</option>
+                      <option value="admin">行政区名称</option>
+                      <option value="bbox">经纬度范围</option>
+                    </select>
+                  </label>
+                  <label class="sat-aoi-field">AOI / 区域
+                    <div class="sat-aoi-row">
+                      <input id="aoiInput" placeholder="导入 shp 后自动填入，或输入行政区 / bbox" />
+                      <input id="satAoiFileInput" class="file-hidden" type="file" multiple accept=".shp,.shx,.dbf,.prj,.cpg,.qmd,.zip,.geojson,.json" />
+                      <button id="satUploadAoiBtn" class="ghost-btn" type="button">导入 SHP</button>
+                    </div>
+                    <span id="satAoiStatus">建议同时选择同名 .shp/.shx/.dbf/.prj 文件</span>
+                  </label>
+                  <label>云量阈值
+                    <select id="cloudSelect">
+                      <option value="10">≤ 10% 极低云量</option>
+                      <option value="20" selected>≤ 20% 常规筛选</option>
+                      <option value="30">≤ 30% 放宽筛选</option>
+                      <option value="50">≤ 50% 仅快速排查</option>
+                    </select>
+                  </label>
+                  <label>质量约束
+                    <select id="qualityPresetSelect">
+                      <option value="strict">严格：无云影 / 无雪冰 / 有效像元优先</option>
+                      <option value="standard" selected>标准：过滤云、云影和异常质量</option>
+                      <option value="relaxed">宽松：保留更多候选景</option>
+                    </select>
+                  </label>
+                  <label>产品级别
+                    <select id="productLevelSelect">
+                      <option value="L2A" selected>地表反射率 / L2A</option>
+                      <option value="L1C">大气校正前 / L1C</option>
+                      <option value="custom">由数据源默认决定</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="satellite-action-row">
+                  <button id="planDownloadBtn" class="ghost-btn" type="button">生成下载计划</button>
+                  <button id="searchSentinelBtn" class="primary-btn" type="button">搜索 Sentinel-2 产品</button>
+                </div>
+                <pre id="satellitePlan">先登录 CDSE，再选择时间、AOI 和质量约束。搜索结果会显示可下载的完整 Sentinel-2 产品包。</pre>
+              </div>
+              <div class="satellite-map-panel">
+                <div class="panel-title"><span>地图与边界</span><small id="satMapStatus">在线底图预览</small></div>
+                <div class="map-toolbar">
+                  <select id="satMapLayer">
+                    <option value="amap-vector">高德风格矢量底图</option>
+                    <option value="amap-satellite">高德风格影像底图</option>
+                    <option value="local-dark">本地深色底图</option>
+                  </select>
+                  <select id="satMapZoom">
+                    <option value="2">世界尺度</option>
+                    <option value="3">洲际尺度</option>
+                    <option value="4">中国尺度</option>
+                    <option value="5" selected>北疆尺度</option>
+                    <option value="6">区域尺度</option>
+                    <option value="7">县域尺度</option>
+                    <option value="8">乡镇尺度</option>
+                    <option value="9">地块尺度</option>
+                  </select>
+                </div>
+                <div class="map-viewbar">
+                  <button class="tiny-btn" data-sat-view="world" type="button">世界</button>
+                  <button class="tiny-btn" data-sat-view="china" type="button">中国</button>
+                  <button class="tiny-btn" data-sat-view="north-xinjiang" type="button">北疆</button>
+                  <button class="tiny-btn" data-sat-view="aoi" type="button">AOI</button>
+                  <button class="tiny-btn" data-sat-view="results" type="button">结果</button>
+                  <div class="map-zoom-buttons">
+                    <button id="satZoomOutBtn" class="tiny-btn" type="button">-</button>
+                    <span id="satZoomLabel">Z5</span>
+                    <button id="satZoomInBtn" class="tiny-btn" type="button">+</button>
+                  </div>
+                  <button id="satFullscreenBtn" class="tiny-btn" type="button">全屏</button>
+                </div>
+                <div id="satMapHome">
+                <div id="satBaseMap" class="sat-base-map">
+                  <div id="satTileLayer" class="sat-tile-layer"></div>
+                  <div class="sat-map-grid"></div>
+                  <svg id="satMapOverlay" class="sat-map-overlay" aria-label="AOI 与 Sentinel-2 覆盖范围"></svg>
+                  <div id="satMapLabels" class="sat-map-labels"></div>
+                  <div class="sat-map-crosshair"></div>
+                </div>
+                </div>
+                <div class="map-hint">滚轮缩放、拖拽平移；青色为 SHP/AOI 边界，蓝色为 Sentinel-2 产品覆盖范围。</div>
+                <div id="providerCards" class="provider-cards"></div>
+                <div class="panel-title spaced"><span>Sentinel-2 产品</span><small id="sentinelResultCount">0 景</small></div>
+                <div id="sentinelResultList" class="sentinel-result-list">
+                  <p class="muted">登录并搜索后，这里会显示可下载产品。</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="tab-results" class="tab-page">
+            <div class="results-workspace">
+              <div class="result-hero">
+                <div>
+                  <span class="eyebrow">OUTPUT OPERATIONS</span>
+                  <h2>成果中心</h2>
+                  <p>集中浏览反演图、GeoTIFF、表格、模型文件和外部 GUI 生成结果。</p>
+                </div>
+                <button id="refreshResultsBtn" class="ghost-btn" type="button">刷新成果</button>
+              </div>
+              <div class="result-dashboard">
+                <article><span>栅格</span><strong id="resultRasterCount">0</strong></article>
+                <article><span>表格</span><strong id="resultTableCount">0</strong></article>
+                <article><span>图像</span><strong id="resultImageCount">0</strong></article>
+                <article><span>最新</span><strong id="resultLatestTime">-</strong></article>
+              </div>
+              <div class="result-tools">
+                <input id="resultSearch" placeholder="搜索结果文件、路径或类型..." />
+                <div class="result-filter-row">
+                  <button class="tiny-btn active" data-result-filter="all">全部</button>
+                  <button class="tiny-btn" data-result-filter="raster">栅格</button>
+                  <button class="tiny-btn" data-result-filter="table">表格</button>
+                  <button class="tiny-btn" data-result-filter="image">图像</button>
+                  <button class="tiny-btn" data-result-filter="model">模型</button>
+                </div>
+                <small id="resultCount">0 个</small>
+              </div>
+              <div id="resultList" class="compact-list tall result-list-pro"></div>
+            </div>
+          </section>
+
+          <section id="tab-manage" class="tab-page">
+            <div class="manage-layout">
+              <div class="manage-column">
+                <div class="panel-title"><span>系统配置</span><small>保存后立即生效</small></div>
+                <div class="form-grid one-col">
+                  <label>脚本工作目录<input id="settingWorkspace" /></label>
+                  <label>Python 环境<input id="settingPython" /></label>
+                  <label>备份目录<input id="settingBackup" /></label>
+                  <label>成果扫描目录<textarea id="settingResultRoots" rows="4" placeholder="每行一个目录，例如 E:\博士\SCI1-2（光谱解混）\图片"></textarea></label>
+                </div>
+                <button id="saveSettingsBtn" class="primary-btn wide">保存配置</button>
+                <pre id="settingsStatus">未加载配置。</pre>
+
+                <div class="panel-title spaced"><span>任务历史</span><small id="historyCount">0 条</small></div>
+                <div id="historyList" class="compact-list"></div>
+              </div>
+              <div class="manage-column">
+                <div class="panel-title"><span>源码备份</span><small id="backupCount">0 个</small></div>
+                <div id="backupList" class="compact-list tall"></div>
+              </div>
+              <div class="manage-column">
+                <div class="panel-title"><span>下载计划历史</span><small id="planCount">0 条</small></div>
+                <div id="planList" class="compact-list tall"></div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <aside class="log-panel">
+          <div class="panel-title">
+            <span>任务日志</span>
+            <small id="activeJobLabel">无任务</small>
+          </div>
+          <div class="diagnosis-panel">
+            <div class="box-title">智能诊断</div>
+            <div id="diagnosisList" class="diagnosis-list">
+              <p class="muted">运行脚本后，会自动识别缺依赖、路径错误、权限错误和数据异常。</p>
+            </div>
+          </div>
+          <pre id="logBox">运行脚本后，这里会显示实时日志。</pre>
+        </aside>
+      </main>
+    </div>
+
+    <div id="satMapFullscreen" class="map-fullscreen" aria-hidden="true">
+      <div class="map-fullscreen-header">
+        <div>
+          <strong>地图与边界</strong>
+          <span>滚轮缩放，拖拽平移，查看 AOI 与 Sentinel-2 覆盖范围</span>
+        </div>
+        <div class="map-fullscreen-actions">
+          <button class="tiny-btn" data-sat-view="world" type="button">世界</button>
+          <button class="tiny-btn" data-sat-view="china" type="button">中国</button>
+          <button class="tiny-btn" data-sat-view="aoi" type="button">AOI</button>
+          <button class="tiny-btn" data-sat-view="results" type="button">结果</button>
+          <button id="satFullscreenCloseBtn" class="tiny-btn" type="button">关闭</button>
+        </div>
+      </div>
+      <div id="satMapFullscreenBody" class="map-fullscreen-body"></div>
+    </div>
+
+    <div id="resultPreviewModal" class="result-preview-modal" aria-hidden="true">
+      <div class="result-preview-card">
+        <div class="result-preview-header">
+          <strong id="resultPreviewTitle">成果预览</strong>
+          <button id="resultPreviewCloseBtn" class="tiny-btn" type="button">关闭</button>
+        </div>
+        <div class="result-preview-body">
+          <img id="resultPreviewImage" alt="成果预览图" />
+        </div>
+        <div id="resultPreviewPath" class="result-preview-path"></div>
+      </div>
+    </div>
+
+    <script src="/static/app.js?v=20260601-region-points"></script>
+  </body>
+</html>

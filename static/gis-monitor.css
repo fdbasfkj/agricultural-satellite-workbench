@@ -1,0 +1,563 @@
+/*
+  GIS monitor theme.
+  Visual-only layer: no controls, ids, API calls, or script behavior are changed.
+*/
+
+:root {
+  --gis-bg: #05080d;
+  --gis-panel: rgba(4, 16, 24, 0.82);
+  --gis-panel-2: rgba(5, 25, 34, 0.88);
+  --gis-line: rgba(58, 213, 255, 0.28);
+  --gis-line-strong: rgba(89, 221, 255, 0.66);
+  --gis-text: #e9f7ff;
+  --gis-muted: #94b8cc;
+  --gis-cyan: #2bd9ff;
+  --gis-green: #56e39f;
+  --gis-yellow: #f5d451;
+  --gis-blue: #4f8dff;
+}
+
+body {
+  background:
+    linear-gradient(180deg, rgba(1, 7, 13, 0.96), rgba(1, 8, 10, 0.98)),
+    repeating-linear-gradient(90deg, rgba(43, 217, 255, 0.055) 0 1px, transparent 1px 96px),
+    repeating-linear-gradient(0deg, rgba(43, 217, 255, 0.035) 0 1px, transparent 1px 96px);
+}
+
+.app-shell {
+  position: relative;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  padding: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(3, 10, 16, 0.46), rgba(1, 6, 10, 0.62)),
+    radial-gradient(circle at 45% 45%, rgba(83, 227, 159, 0.08), transparent 36%);
+}
+
+.app-shell::before {
+  content: "";
+  position: absolute;
+  inset: 56px 0 0;
+  z-index: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 22, 25, 0.72), rgba(4, 16, 24, 0.18) 38%, rgba(4, 16, 24, 0.6)),
+    repeating-linear-gradient(26deg, rgba(86, 227, 159, 0.16) 0 7px, transparent 7px 24px),
+    repeating-linear-gradient(116deg, rgba(79, 141, 255, 0.11) 0 9px, transparent 9px 31px),
+    linear-gradient(135deg, #142619, #061018 42%, #10251d 67%, #07121a);
+  filter: saturate(1.15) contrast(1.05);
+}
+
+.app-shell::after {
+  content: "";
+  position: absolute;
+  inset: 56px 0 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(1, 5, 9, 0.64), transparent 24%, transparent 74%, rgba(1, 5, 9, 0.72)),
+    linear-gradient(180deg, rgba(1, 5, 9, 0.46), transparent 22%, rgba(1, 5, 9, 0.72));
+}
+
+.topbar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 56px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 0;
+  background:
+    linear-gradient(180deg, rgba(9, 24, 42, 0.96), rgba(2, 8, 15, 0.94)),
+    linear-gradient(90deg, transparent, rgba(43, 217, 255, 0.24), transparent);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+}
+
+.topbar::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(660px, 48vw);
+  height: 56px;
+  display: block;
+  transform: translateX(-50%);
+  clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%);
+  background:
+    linear-gradient(180deg, rgba(74, 148, 255, 0.58), rgba(5, 19, 34, 0.72)),
+    linear-gradient(90deg, transparent, rgba(232, 249, 255, 0.28), transparent);
+  border-bottom: 1px solid rgba(125, 211, 252, 0.7);
+}
+
+.topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gis-cyan), var(--gis-blue), var(--gis-cyan), transparent);
+}
+
+.brand {
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  z-index: 2;
+  width: min(640px, 48vw);
+  justify-content: center;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.brand-mark {
+  position: fixed;
+  left: 18px;
+  top: 10px;
+  width: 36px;
+  height: 36px;
+}
+
+.brand h1 {
+  color: #f5fbff;
+  font-size: 18px;
+  line-height: 1.15;
+  text-shadow: 0 0 14px rgba(43, 217, 255, 0.52);
+}
+
+.brand p {
+  max-width: 620px;
+  color: #a8c7df;
+  font-size: 11px;
+}
+
+.top-actions {
+  position: absolute;
+  right: 14px;
+  top: 11px;
+  z-index: 3;
+  gap: 8px;
+}
+
+.primary-btn,
+.ghost-btn,
+.danger-btn,
+.tiny-btn {
+  min-height: 30px;
+  border-radius: 4px;
+  padding: 6px 10px;
+}
+
+.primary-btn {
+  color: #031216;
+  background: linear-gradient(135deg, #39e6ff, #5effad);
+  box-shadow: 0 0 18px rgba(43, 217, 255, 0.28);
+}
+
+.ghost-btn,
+.tiny-btn {
+  border-color: rgba(111, 207, 255, 0.32);
+  background: rgba(7, 23, 35, 0.78);
+}
+
+#refreshBtn::before,
+#openResultsBtn::before,
+#openSatelliteBtn::before {
+  content: "";
+}
+
+.signal-strip {
+  display: none !important;
+}
+
+.metrics {
+  position: absolute;
+  left: 328px;
+  right: 342px;
+  top: 68px;
+  z-index: 35;
+  height: 48px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.metrics article {
+  min-width: 0;
+  min-height: 0;
+  padding: 7px 10px;
+  border: 1px solid rgba(58, 213, 255, 0.18);
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(7, 25, 36, 0.78), rgba(1, 9, 16, 0.84));
+  box-shadow: inset 0 0 20px rgba(43, 217, 255, 0.045);
+}
+
+.metrics article::before,
+.metrics article::after {
+  display: none;
+}
+
+.metrics span {
+  color: var(--gis-muted);
+  font-size: 10px;
+}
+
+.metrics strong {
+  color: var(--gis-cyan);
+  font-size: 18px;
+}
+
+.mission-map {
+  position: absolute;
+  inset: 56px 0 0;
+  z-index: 3;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mission-map::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 19, 16, 0.72), transparent 28%, rgba(5, 14, 22, 0.46)),
+    repeating-linear-gradient(92deg, rgba(245, 212, 81, 0.18) 0 4px, transparent 4px 25px),
+    repeating-linear-gradient(11deg, rgba(86, 227, 159, 0.14) 0 6px, transparent 6px 32px),
+    linear-gradient(135deg, #16281d, #08111a 40%, #21301d 64%, #071019);
+  opacity: 0.95;
+}
+
+.mission-map::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, rgba(43, 217, 255, 0.065) 0 1px, transparent 1px 100px),
+    repeating-linear-gradient(0deg, rgba(43, 217, 255, 0.055) 0 1px, transparent 1px 82px),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.22), transparent 32%, rgba(0, 0, 0, 0.52));
+}
+
+.map-header {
+  display: none;
+}
+
+.map-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+#missionMap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  opacity: 0.96;
+}
+
+.map-legend {
+  right: 360px;
+  bottom: 22px;
+  z-index: 5;
+  padding: 7px 9px;
+  border: 1px solid rgba(58, 213, 255, 0.22);
+  border-radius: 4px;
+  background: rgba(2, 11, 17, 0.76);
+}
+
+.workspace-grid {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 128px;
+  bottom: 14px;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 322px;
+  gap: 16px;
+  min-height: 0;
+  pointer-events: none;
+}
+
+.sidebar,
+.main-panel,
+.log-panel {
+  pointer-events: auto;
+  border: 1px solid var(--gis-line);
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(5, 26, 35, 0.82), rgba(1, 10, 17, 0.88));
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.42), inset 0 0 24px rgba(43, 217, 255, 0.045);
+  backdrop-filter: blur(8px);
+}
+
+.sidebar {
+  height: 100%;
+  padding: 10px;
+  display: grid;
+  grid-template-rows: auto 38px minmax(150px, 30vh) minmax(0, 1fr);
+  gap: 8px;
+}
+
+.main-panel {
+  align-self: end;
+  height: min(58vh, 560px);
+  min-height: 400px;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.log-panel {
+  height: 100%;
+  padding: 10px;
+}
+
+.panel-title {
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(58, 213, 255, 0.18);
+}
+
+.panel-title span,
+.box-title {
+  color: #dff7ff;
+  font-size: 13px;
+  text-shadow: 0 0 10px rgba(43, 217, 255, 0.26);
+}
+
+.panel-title small {
+  color: var(--gis-muted);
+}
+
+.search-input,
+input,
+select,
+textarea {
+  min-height: 32px;
+  border-color: rgba(58, 213, 255, 0.18);
+  border-radius: 4px;
+  color: var(--gis-text);
+  background: rgba(1, 10, 16, 0.78);
+}
+
+.search-input:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--gis-cyan);
+  box-shadow: 0 0 0 2px rgba(43, 217, 255, 0.1);
+}
+
+.category-list {
+  gap: 6px;
+  margin: 0;
+  padding-right: 2px;
+}
+
+.category-btn {
+  min-height: 31px;
+  border: 1px solid rgba(58, 213, 255, 0.16);
+  border-radius: 3px;
+  padding: 6px 8px;
+  color: #cceeff;
+  background: rgba(5, 21, 31, 0.72);
+}
+
+.category-btn.active {
+  color: #031014;
+  background: linear-gradient(135deg, #28d9ff, #69eba7);
+}
+
+.module-list {
+  gap: 7px;
+  padding-right: 3px;
+}
+
+.module-card,
+.job-item,
+.profile-card,
+.provider-card,
+.compact-item,
+.command-box,
+.mini-panel,
+.parameter-panel,
+.satellite-command-panel,
+.satellite-map-panel,
+#satellitePlan,
+.manage-column,
+.results-workspace {
+  border: 1px solid rgba(58, 213, 255, 0.18);
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(4, 22, 31, 0.78), rgba(1, 9, 16, 0.82));
+}
+
+.module-card {
+  padding: 9px;
+  border-left: 3px solid rgba(43, 217, 255, 0.25);
+}
+
+.module-card.active {
+  border-color: rgba(245, 212, 81, 0.72);
+  border-left-color: var(--gis-yellow);
+  box-shadow: inset 3px 0 0 var(--gis-yellow), 0 0 22px rgba(245, 212, 81, 0.12);
+}
+
+.module-card h3 {
+  font-size: 13px;
+}
+
+.tag {
+  border-radius: 3px;
+  color: #d8f8ff;
+  background: rgba(43, 217, 255, 0.09);
+}
+
+.module-header {
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.module-header h2 {
+  font-size: 20px;
+}
+
+.module-header p {
+  color: var(--gis-muted);
+  font-size: 12px;
+}
+
+.module-state {
+  border-radius: 4px;
+  border-color: rgba(86, 227, 159, 0.28);
+  background: rgba(86, 227, 159, 0.08);
+}
+
+.tabs {
+  gap: 5px;
+  padding: 3px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(58, 213, 255, 0.16);
+  border-radius: 4px;
+  background: rgba(1, 8, 14, 0.72);
+}
+
+.tab {
+  min-height: 31px;
+  border-radius: 3px;
+  color: #b8d7e8;
+  background: transparent;
+}
+
+.tab.active {
+  color: #031014;
+  background: linear-gradient(135deg, #28d9ff, #69eba7);
+}
+
+.tab-page {
+  min-height: 0;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.parameter-panel,
+.command-box,
+.mini-panel {
+  padding: 10px;
+}
+
+.command-box pre,
+#dependencyBox,
+#settingsStatus,
+#satellitePlan,
+#logBox {
+  border-color: rgba(58, 213, 255, 0.14);
+  border-radius: 4px;
+  color: #d9f4ff;
+  background: rgba(0, 6, 11, 0.74);
+}
+
+.split {
+  gap: 9px;
+}
+
+.diagnosis-panel {
+  border-color: rgba(58, 213, 255, 0.18);
+  border-radius: 4px;
+  background: rgba(0, 8, 14, 0.58);
+}
+
+.diagnosis-panel::after {
+  content: "";
+  display: block;
+  width: 118px;
+  height: 118px;
+  margin: 10px auto 4px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(5, 18, 24, 0.96) 0 38%, transparent 39%),
+    conic-gradient(var(--gis-yellow) 0 82deg, var(--gis-blue) 82deg 178deg, var(--gis-green) 178deg 282deg, rgba(43, 217, 255, 0.28) 282deg 360deg);
+  box-shadow: 0 0 24px rgba(43, 217, 255, 0.16);
+}
+
+#logBox {
+  min-height: 0;
+  overflow: auto;
+}
+
+.satellite-layout {
+  grid-template-columns: 390px minmax(0, 1fr);
+}
+
+.sat-base-map {
+  border-radius: 4px;
+  border-color: rgba(58, 213, 255, 0.28);
+}
+
+.result-dashboard article {
+  border-radius: 4px;
+}
+
+.result-list-pro .compact-item {
+  border-left: 3px solid rgba(43, 217, 255, 0.28);
+}
+
+.map-fullscreen,
+.result-preview-modal {
+  z-index: 2000;
+}
+
+@media (max-width: 1500px) {
+  .metrics {
+    left: 284px;
+    right: 304px;
+  }
+
+  .workspace-grid {
+    grid-template-columns: 260px minmax(0, 1fr) 286px;
+    gap: 12px;
+  }
+
+  .main-panel {
+    height: min(62vh, 540px);
+  }
+
+  .satellite-layout {
+    grid-template-columns: 350px minmax(0, 1fr);
+  }
+}

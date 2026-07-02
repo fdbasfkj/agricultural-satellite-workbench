@@ -1,0 +1,564 @@
+/*
+  Visual polish layer for the professional workbench.
+  It keeps the existing DOM and behavior, and only refines hierarchy, spacing,
+  colors, and density.
+*/
+
+:root {
+  --ink: #eaf2ff;
+  --ink-soft: #aebfd4;
+  --ink-dim: #7f91a7;
+  --shell: #06090f;
+  --surface: rgba(13, 18, 27, 0.96);
+  --surface-2: rgba(17, 25, 36, 0.92);
+  --surface-3: rgba(20, 32, 44, 0.84);
+  --stroke: rgba(151, 170, 195, 0.18);
+  --stroke-strong: rgba(45, 212, 191, 0.44);
+  --aqua: #2dd4bf;
+  --sky: #7dd3fc;
+  --field: #7ddf9b;
+  --amber: #f4c95d;
+  --danger: #fb7185;
+  --shadow-soft: 0 18px 46px rgba(0, 0, 0, 0.34);
+}
+
+body {
+  color: var(--ink);
+  background-color: var(--shell);
+  background-image:
+    linear-gradient(180deg, rgba(9, 12, 18, 0.95), rgba(5, 8, 13, 0.98)),
+    linear-gradient(90deg, rgba(45, 212, 191, 0.06), transparent 32%, rgba(244, 201, 93, 0.035)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.026) 0, rgba(255, 255, 255, 0.026) 1px, transparent 1px, transparent 84px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 64px);
+}
+
+.app-shell {
+  grid-template-rows: 60px 46px 220px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px;
+}
+
+.topbar,
+.metrics,
+.mission-map,
+.sidebar,
+.main-panel,
+.log-panel {
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(18, 25, 36, 0.95), rgba(8, 12, 19, 0.96));
+  box-shadow: var(--shadow-soft);
+}
+
+.topbar {
+  position: relative;
+  z-index: 4;
+  padding: 9px 14px;
+  border-color: rgba(125, 211, 252, 0.18);
+}
+
+.topbar::before {
+  display: none;
+}
+
+.topbar::after {
+  height: 2px;
+  background: linear-gradient(90deg, var(--aqua), var(--amber), transparent 72%);
+}
+
+.brand {
+  gap: 11px;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+}
+
+h1 {
+  color: #f7fbff;
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.brand p {
+  color: var(--ink-dim);
+  font-size: 12px;
+}
+
+.top-actions {
+  gap: 8px;
+}
+
+.primary-btn,
+.ghost-btn,
+.danger-btn,
+.tiny-btn {
+  min-height: 32px;
+  border-radius: 6px;
+  padding: 7px 11px;
+  letter-spacing: 0;
+}
+
+.primary-btn {
+  color: #041011;
+  background: linear-gradient(135deg, var(--aqua), var(--field));
+  box-shadow: 0 10px 24px rgba(45, 212, 191, 0.18);
+}
+
+.ghost-btn,
+.tiny-btn {
+  border-color: rgba(125, 211, 252, 0.2);
+  color: #dcefff;
+  background: rgba(14, 24, 35, 0.78);
+}
+
+.danger-btn {
+  background: rgba(251, 113, 133, 0.12);
+}
+
+#refreshBtn::before {
+  content: "↻ ";
+}
+
+#openResultsBtn::before {
+  content: "▦ ";
+}
+
+#openSatelliteBtn::before {
+  content: "↓ ";
+}
+
+.metrics {
+  position: relative;
+  z-index: 3;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.metrics article {
+  min-height: 0;
+  padding: 8px 13px;
+  border: 1px solid var(--stroke);
+  border-top-color: rgba(244, 201, 93, 0.32);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(18, 27, 39, 0.86), rgba(9, 14, 22, 0.9));
+}
+
+.metrics article::before,
+.metrics article::after {
+  display: none;
+}
+
+.metrics span {
+  color: var(--ink-dim);
+  font-size: 11px;
+}
+
+.metrics strong {
+  margin-top: 2px;
+  color: var(--aqua);
+  font-size: 20px;
+}
+
+.mission-map {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 10px;
+  min-height: 0;
+  overflow: hidden;
+  padding: 12px;
+  border-color: rgba(45, 212, 191, 0.18);
+  background:
+    linear-gradient(180deg, rgba(15, 22, 32, 0.94), rgba(7, 12, 19, 0.95)),
+    linear-gradient(90deg, rgba(125, 223, 155, 0.05), transparent);
+}
+
+.mission-map::before,
+.mission-map::after {
+  display: none;
+}
+
+.map-header {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  overflow: visible;
+}
+
+.map-header > div {
+  min-width: 0;
+}
+
+.eyebrow {
+  color: var(--amber);
+  font-size: 10px;
+}
+
+.map-header h2 {
+  display: block;
+  max-width: 100%;
+  margin-top: 3px;
+  font-size: 19px;
+  line-height: 1.25;
+}
+
+.map-header p {
+  display: block;
+  margin-top: 4px;
+  max-width: 760px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.map-badge {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  border-color: rgba(125, 223, 155, 0.28);
+  color: #c9f8d8;
+  background: rgba(125, 223, 155, 0.08);
+}
+
+.map-stage {
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  border-color: rgba(125, 211, 252, 0.18);
+  background: rgba(5, 10, 16, 0.62);
+}
+
+.map-legend {
+  opacity: 0.88;
+}
+
+.workspace-grid {
+  grid-template-columns: 270px minmax(0, 1fr) 318px;
+  gap: 10px;
+}
+
+.sidebar,
+.main-panel,
+.log-panel {
+  background: linear-gradient(180deg, rgba(17, 25, 36, 0.94), rgba(8, 12, 19, 0.96));
+}
+
+.sidebar {
+  grid-template-rows: auto 38px minmax(92px, 22vh) minmax(0, 1fr);
+  padding: 11px;
+}
+
+.panel-title {
+  margin-bottom: 8px;
+}
+
+.panel-title span,
+.box-title {
+  color: #f5f9ff;
+  font-size: 13px;
+}
+
+.panel-title small {
+  color: var(--ink-dim);
+}
+
+.search-input,
+input,
+select,
+textarea {
+  min-height: 34px;
+  border-color: rgba(151, 170, 195, 0.2);
+  border-radius: 6px;
+  color: var(--ink);
+  background: rgba(5, 10, 17, 0.82);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--aqua);
+  box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.12);
+}
+
+.category-list {
+  gap: 6px;
+  margin: 0;
+  padding-right: 3px;
+}
+
+.category-btn {
+  min-height: 32px;
+  border-color: rgba(151, 170, 195, 0.16);
+  border-radius: 6px;
+  padding: 7px 9px;
+  color: var(--ink-soft);
+  background: rgba(13, 22, 32, 0.74);
+}
+
+.category-btn.active {
+  color: #03100f;
+  background: linear-gradient(135deg, var(--aqua), var(--field));
+  box-shadow: none;
+}
+
+.module-list {
+  gap: 8px;
+}
+
+.module-card,
+.job-item,
+.profile-card,
+.provider-card,
+.compact-item,
+.command-box,
+.mini-panel,
+.parameter-panel,
+.satellite-command-panel,
+.satellite-map-panel,
+#satellitePlan {
+  border-color: rgba(151, 170, 195, 0.16);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(17, 27, 39, 0.76), rgba(7, 12, 19, 0.88));
+}
+
+.module-card {
+  padding: 10px;
+  border-left: 3px solid rgba(45, 212, 191, 0.22);
+}
+
+.module-card:hover,
+.compact-item:hover,
+.job-item:hover {
+  border-color: rgba(125, 211, 252, 0.36);
+  transform: translateY(-1px);
+}
+
+.module-card.active {
+  border-color: rgba(244, 201, 93, 0.58);
+  border-left-color: var(--amber);
+  box-shadow: inset 3px 0 0 var(--amber), 0 14px 28px rgba(0, 0, 0, 0.18);
+}
+
+.module-card h3 {
+  font-size: 13px;
+}
+
+.tag {
+  border-color: rgba(125, 223, 155, 0.2);
+  color: #c5f6d3;
+  background: rgba(125, 223, 155, 0.08);
+}
+
+.main-panel {
+  padding: 12px;
+}
+
+.module-header {
+  align-items: center;
+  padding: 0 0 10px;
+  margin-bottom: 9px;
+}
+
+.module-header h2 {
+  font-size: 21px;
+}
+
+.module-header p {
+  color: var(--ink-dim);
+  font-size: 12px;
+}
+
+.module-state {
+  border: 1px solid rgba(45, 212, 191, 0.18);
+  border-radius: 999px;
+  padding: 6px 10px;
+  background: rgba(45, 212, 191, 0.06);
+}
+
+.tabs {
+  gap: 5px;
+  padding: 4px;
+  margin-bottom: 9px;
+  border: 1px solid rgba(151, 170, 195, 0.14);
+  border-radius: 8px;
+  background: rgba(5, 10, 17, 0.5);
+}
+
+.tab {
+  min-height: 32px;
+  border-color: transparent;
+  border-radius: 6px;
+  color: var(--ink-soft);
+  background: transparent;
+}
+
+.tab.active {
+  color: #041011;
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--aqua), var(--field));
+  box-shadow: none;
+}
+
+.tab-page {
+  padding-right: 5px;
+}
+
+.parameter-panel,
+.command-box,
+.mini-panel {
+  padding: 12px;
+}
+
+.command-box pre,
+#dependencyBox,
+#settingsStatus,
+#satellitePlan,
+#logBox {
+  color: #d9e8f8;
+  background: rgba(3, 7, 12, 0.72);
+}
+
+.button-row {
+  margin: 10px 0;
+}
+
+.split {
+  gap: 10px;
+}
+
+.log-panel {
+  padding: 12px;
+}
+
+.diagnosis-panel {
+  border-color: rgba(125, 223, 155, 0.18);
+  background: rgba(5, 10, 17, 0.52);
+}
+
+#logBox {
+  border-color: rgba(151, 170, 195, 0.14);
+  border-radius: 8px;
+}
+
+.satellite-layout {
+  grid-template-columns: 390px minmax(0, 1fr);
+  gap: 11px;
+}
+
+.satellite-command-panel,
+.satellite-map-panel {
+  padding: 12px;
+}
+
+.cdse-login-panel {
+  border-color: rgba(45, 212, 191, 0.18);
+  background: rgba(4, 9, 15, 0.58);
+}
+
+.cdse-help,
+.map-hint {
+  color: var(--ink-dim);
+}
+
+.sat-base-map {
+  border-color: rgba(45, 212, 191, 0.24);
+  background: #050b12;
+}
+
+.sentinel-product {
+  border-radius: 8px;
+}
+
+.results-workspace {
+  padding: 14px;
+  background:
+    linear-gradient(180deg, rgba(16, 24, 35, 0.86), rgba(8, 12, 19, 0.9)),
+    linear-gradient(90deg, rgba(45, 212, 191, 0.05), transparent);
+}
+
+.result-hero {
+  align-items: center;
+}
+
+.result-hero h2 {
+  font-size: 24px;
+}
+
+.result-hero p {
+  color: var(--ink-soft);
+}
+
+.result-dashboard {
+  gap: 9px;
+}
+
+.result-dashboard article {
+  min-height: 68px;
+  border-color: rgba(151, 170, 195, 0.16);
+  background: linear-gradient(180deg, rgba(22, 33, 47, 0.86), rgba(10, 15, 23, 0.92));
+}
+
+.result-dashboard article:nth-child(1) strong,
+.result-dashboard article:nth-child(3) strong {
+  color: var(--aqua);
+}
+
+.result-dashboard article:nth-child(2) strong {
+  color: var(--field);
+}
+
+.result-dashboard article:nth-child(4) strong {
+  color: var(--amber);
+}
+
+.result-tools {
+  gap: 9px;
+}
+
+.result-list-pro {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.result-list-pro .compact-item {
+  min-height: 132px;
+}
+
+.result-kind {
+  color: #06100f;
+  background: linear-gradient(135deg, var(--aqua), var(--field));
+}
+
+.manage-layout {
+  gap: 10px;
+}
+
+.manage-column {
+  background: rgba(7, 12, 19, 0.62);
+}
+
+@media (max-width: 1500px) {
+  .app-shell {
+    grid-template-rows: 60px 46px 198px minmax(0, 1fr);
+  }
+
+  .workspace-grid {
+    grid-template-columns: 250px minmax(0, 1fr) 300px;
+  }
+
+  .mission-map {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .satellite-layout {
+    grid-template-columns: 360px minmax(0, 1fr);
+  }
+}

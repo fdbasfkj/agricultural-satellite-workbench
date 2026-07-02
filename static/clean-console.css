@@ -1,0 +1,305 @@
+/*
+  Clean console correction layer.
+  This replaces the experimental GIS overlay with a calmer, readable layout.
+*/
+
+:root {
+  --clean-bg: #07101a;
+  --clean-panel: rgba(12, 23, 35, 0.96);
+  --clean-panel-2: rgba(14, 29, 44, 0.92);
+  --clean-line: rgba(120, 157, 190, 0.22);
+  --clean-line-strong: rgba(45, 212, 191, 0.42);
+  --clean-text: #edf6ff;
+  --clean-muted: #9eb3c9;
+  --clean-cyan: #2dd4bf;
+  --clean-blue: #7dd3fc;
+  --clean-green: #78db8f;
+  --clean-yellow: #f4c95d;
+}
+
+body {
+  background:
+    linear-gradient(180deg, #08111c 0%, #06101a 100%),
+    repeating-linear-gradient(90deg, rgba(125, 211, 252, 0.035) 0 1px, transparent 1px 92px);
+}
+
+.app-shell {
+  display: grid;
+  grid-template-rows: 64px 54px 178px minmax(0, 1fr);
+  gap: 10px;
+  height: 100vh;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.topbar,
+.metrics,
+.mission-map,
+.sidebar,
+.main-panel,
+.log-panel {
+  position: relative;
+  z-index: auto;
+  border: 1px solid var(--clean-line);
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--clean-panel), rgba(7, 16, 26, 0.96));
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
+  backdrop-filter: none;
+}
+
+.topbar {
+  inset: auto;
+  height: auto;
+  display: flex;
+  padding: 10px 16px;
+}
+
+.topbar::before {
+  display: none;
+}
+
+.topbar::after {
+  height: 2px;
+  background: linear-gradient(90deg, var(--clean-cyan), var(--clean-yellow), transparent 70%);
+}
+
+.brand {
+  position: static;
+  width: auto;
+  justify-content: flex-start;
+  text-align: left;
+  transform: none;
+}
+
+.brand-mark {
+  position: static;
+  width: 42px;
+  height: 42px;
+}
+
+.brand h1 {
+  font-size: 18px;
+  text-shadow: none;
+}
+
+.brand p {
+  max-width: calc(100vw - 560px);
+  color: var(--clean-muted);
+  font-size: 12px;
+}
+
+.top-actions {
+  position: static;
+  gap: 8px;
+}
+
+#refreshBtn::before,
+#openResultsBtn::before,
+#openSatelliteBtn::before {
+  content: "";
+}
+
+.primary-btn,
+.ghost-btn,
+.danger-btn,
+.tiny-btn {
+  min-height: 32px;
+  border-radius: 6px;
+  padding: 7px 11px;
+}
+
+.primary-btn {
+  color: #041111;
+  background: linear-gradient(135deg, var(--clean-cyan), var(--clean-green));
+}
+
+.ghost-btn,
+.tiny-btn {
+  border-color: rgba(125, 211, 252, 0.22);
+  color: #e4f4ff;
+  background: rgba(13, 28, 43, 0.82);
+}
+
+.metrics {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  height: auto;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.metrics article {
+  min-height: 0;
+  padding: 9px 14px;
+  border: 1px solid var(--clean-line);
+  border-top-color: rgba(244, 201, 93, 0.28);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(14, 29, 44, 0.9), rgba(8, 17, 28, 0.92));
+}
+
+.metrics article::before,
+.metrics article::after {
+  display: none;
+}
+
+.metrics span {
+  color: var(--clean-muted);
+  font-size: 11px;
+}
+
+.metrics strong {
+  color: var(--clean-cyan);
+  font-size: 20px;
+}
+
+.mission-map {
+  inset: auto;
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 12px;
+  min-height: 0;
+  overflow: hidden;
+  padding: 12px;
+  border-color: rgba(45, 212, 191, 0.2);
+  background:
+    linear-gradient(180deg, rgba(12, 25, 38, 0.94), rgba(6, 14, 24, 0.96)),
+    linear-gradient(90deg, rgba(45, 212, 191, 0.05), transparent);
+}
+
+.mission-map::before,
+.mission-map::after {
+  display: none;
+}
+
+.map-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  overflow: visible;
+}
+
+.map-header h2 {
+  margin-top: 3px;
+  font-size: 19px;
+  line-height: 1.25;
+}
+
+.map-header p {
+  margin-top: 5px;
+  color: var(--clean-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.map-badge {
+  flex: none;
+  border-color: rgba(120, 219, 143, 0.28);
+  color: #d8ffe2;
+  background: rgba(120, 219, 143, 0.08);
+}
+
+.map-stage {
+  position: relative;
+  inset: auto;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(125, 211, 252, 0.16);
+  border-radius: 8px;
+  background: rgba(4, 10, 17, 0.72);
+}
+
+#missionMap {
+  position: static;
+  width: 100%;
+  height: 100%;
+}
+
+.map-legend {
+  right: 18px;
+  bottom: 12px;
+  z-index: 5;
+  opacity: 0.92;
+  border-radius: 6px;
+  background: rgba(3, 9, 16, 0.72);
+}
+
+.workspace-grid {
+  position: static;
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr) 318px;
+  gap: 10px;
+  min-height: 0;
+  pointer-events: auto;
+}
+
+.sidebar,
+.main-panel,
+.log-panel {
+  pointer-events: auto;
+  min-height: 0;
+}
+
+.main-panel {
+  align-self: stretch;
+  height: auto;
+  min-height: 0;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.sidebar,
+.log-panel {
+  padding: 11px;
+}
+
+.tabs {
+  border-radius: 8px;
+}
+
+.tab {
+  border-radius: 6px;
+}
+
+.tab.active {
+  color: #041111;
+  background: linear-gradient(135deg, var(--clean-cyan), var(--clean-green));
+}
+
+.diagnosis-panel::after {
+  display: none;
+}
+
+.satellite-layout {
+  grid-template-columns: 390px minmax(0, 1fr);
+}
+
+.map-fullscreen,
+.result-preview-modal {
+  z-index: 2000;
+}
+
+@media (max-width: 1500px) {
+  .app-shell {
+    grid-template-rows: 62px 52px 166px minmax(0, 1fr);
+  }
+
+  .mission-map {
+    grid-template-columns: 270px minmax(0, 1fr);
+  }
+
+  .workspace-grid {
+    grid-template-columns: 250px minmax(0, 1fr) 296px;
+  }
+
+  .satellite-layout {
+    grid-template-columns: 360px minmax(0, 1fr);
+  }
+}
+

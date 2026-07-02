@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: agricultural-satellite-workbench
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: PUBLIC_DEMO_MODE
+        value: "1"

@@ -1,0 +1,709 @@
+:root {
+  --bg: #0f2935;
+  --panel: rgba(15, 41, 53, 0.94);
+  --panel-2: rgba(30, 41, 59, 0.72);
+  --line: rgba(148, 163, 184, 0.22);
+  --text: #e8f2f8;
+  --muted: #94a3b8;
+  --cyan: #2dd4bf;
+  --blue: #38bdf8;
+  --green: #10b981;
+  --radius: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  color: var(--text);
+  font-family: Inter, "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+  background:
+    radial-gradient(circle at 18% 8%, rgba(45, 212, 191, 0.16), transparent 30%),
+    radial-gradient(circle at 84% 16%, rgba(56, 189, 248, 0.12), transparent 28%),
+    radial-gradient(circle at 48% 100%, rgba(16, 185, 129, 0.08), transparent 34%),
+    linear-gradient(180deg, #0f2935 0%, #081923 100%);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+body::before {
+  background:
+    linear-gradient(90deg, rgba(45, 212, 191, 0.08), transparent 18%, transparent 82%, rgba(56, 189, 248, 0.07)),
+    repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.045) 0 1px, transparent 1px 96px),
+    repeating-linear-gradient(0deg, rgba(148, 163, 184, 0.035) 0 1px, transparent 1px 84px);
+  mask-image: radial-gradient(circle at 50% 50%, black 0 58%, transparent 88%);
+}
+
+body::after {
+  background:
+    radial-gradient(ellipse at 50% 115%, rgba(45, 212, 191, 0.18), transparent 48%),
+    linear-gradient(180deg, transparent 0 72%, rgba(4, 14, 20, 0.72) 100%);
+}
+
+.page-orbit {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  width: min(1180px, 76vw);
+  height: min(1180px, 76vw);
+  border: 1px solid rgba(45, 212, 191, 0.12);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-18deg) scaleX(1.38);
+  box-shadow:
+    0 0 90px rgba(45, 212, 191, 0.06),
+    inset 0 0 80px rgba(56, 189, 248, 0.04);
+  pointer-events: none;
+}
+
+.page-orbit::before,
+.page-orbit::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+  border: 1px solid rgba(56, 189, 248, 0.09);
+}
+
+.page-orbit::before {
+  inset: 9%;
+}
+
+.page-orbit::after {
+  inset: 20%;
+  border-color: rgba(16, 185, 129, 0.08);
+}
+
+.login-shell {
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(680px, 1fr) minmax(360px, 460px);
+  gap: clamp(22px, 2.2vw, 34px);
+  align-items: stretch;
+  padding: clamp(24px, 3vw, 42px) clamp(34px, 4.8vw, 86px);
+}
+
+.login-visual,
+.login-panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(15, 41, 53, 0.78), rgba(8, 24, 34, 0.9));
+  box-shadow: 0 24px 58px rgba(2, 8, 14, 0.35);
+}
+
+.login-visual {
+  min-height: calc(100vh - clamp(48px, 6vw, 84px));
+  max-height: 900px;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 16, 23, 0.88), transparent 28%, rgba(4, 14, 20, 0.76)),
+    repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.055) 0 1px, transparent 1px 72px),
+    repeating-linear-gradient(0deg, rgba(148, 163, 184, 0.045) 0 1px, transparent 1px 64px),
+    linear-gradient(135deg, rgba(45, 212, 191, 0.11), transparent 54%);
+}
+
+.login-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(5, 16, 23, 0.72), transparent 28%, rgba(5, 16, 23, 0.62)),
+    linear-gradient(180deg, rgba(5, 16, 23, 0.35), transparent 46%, rgba(5, 16, 23, 0.55));
+}
+
+.login-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.satellite-fleet {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.satellite-photo {
+  position: absolute;
+  display: block;
+  width: clamp(150px, 18vw, 260px);
+  height: auto;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 8px;
+  object-fit: cover;
+  opacity: 0.88;
+  mix-blend-mode: screen;
+  filter: saturate(0.96) contrast(1.04) drop-shadow(0 18px 26px rgba(0, 0, 0, 0.42));
+  transform-origin: center;
+}
+
+.satellite-one {
+  left: 13%;
+  top: 18%;
+  animation: sentinelDriftOne 18s ease-in-out infinite;
+}
+
+.satellite-two {
+  right: 11%;
+  bottom: 20%;
+  width: clamp(145px, 17vw, 245px);
+  animation: sentinelDriftTwo 22s ease-in-out infinite;
+}
+
+@keyframes sentinelDriftOne {
+  0% {
+    transform: translate3d(-10px, 8px, 0) rotate(-9deg) scale(0.96);
+  }
+  35% {
+    transform: translate3d(42px, -18px, 0) rotate(-4deg) scale(1.02);
+  }
+  70% {
+    transform: translate3d(18px, 28px, 0) rotate(-12deg) scale(0.99);
+  }
+  100% {
+    transform: translate3d(-10px, 8px, 0) rotate(-9deg) scale(0.96);
+  }
+}
+
+@keyframes sentinelDriftTwo {
+  0% {
+    transform: translate3d(16px, -10px, 0) rotate(8deg) scale(0.98);
+  }
+  40% {
+    transform: translate3d(-38px, 18px, 0) rotate(3deg) scale(1.03);
+  }
+  78% {
+    transform: translate3d(-12px, -28px, 0) rotate(11deg) scale(1);
+  }
+  100% {
+    transform: translate3d(16px, -10px, 0) rotate(8deg) scale(0.98);
+  }
+}
+
+.orbit-card {
+  position: absolute;
+  left: 28px;
+  top: 28px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid rgba(45, 212, 191, 0.24);
+  border-radius: var(--radius);
+  background: rgba(7, 22, 31, 0.72);
+}
+
+.orbit-card strong {
+  display: block;
+  font-size: 14px;
+}
+
+.orbit-card p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.orbit-mark {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(45, 212, 191, 0.36);
+  border-radius: 50%;
+}
+
+.orbit-mark span {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, var(--cyan), var(--blue));
+}
+
+.map-preview {
+  position: absolute;
+  inset: 110px 28px 134px;
+  z-index: 3;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 25% 38%, rgba(45, 212, 191, 0.16), transparent 18%),
+    radial-gradient(circle at 58% 44%, rgba(16, 185, 129, 0.13), transparent 18%),
+    radial-gradient(circle at 72% 52%, rgba(56, 189, 248, 0.12), transparent 16%),
+    linear-gradient(135deg, rgba(15, 41, 53, 0.78), rgba(6, 18, 27, 0.96));
+  box-shadow: inset 0 0 40px rgba(2, 8, 14, 0.42);
+}
+
+.map-preview::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background:
+    repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.07) 0 1px, transparent 1px 58px),
+    repeating-linear-gradient(0deg, rgba(148, 163, 184, 0.055) 0 1px, transparent 1px 44px),
+    linear-gradient(90deg, rgba(45, 212, 191, 0.06), transparent 32%, rgba(56, 189, 248, 0.04));
+  opacity: 0.76;
+}
+
+.map-preview::after {
+  content: "CHINA AOI · SOUTH CHINA SEA INSET · SENTINEL TASKING";
+  position: absolute;
+  z-index: 4;
+  left: 16px;
+  bottom: 14px;
+  color: rgba(232, 242, 248, 0.72);
+  font: 600 11px/1 Inter, "Segoe UI", sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.login-china-map {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.login-china-boundary {
+  position: absolute;
+  inset: 8px 10px 42px;
+  z-index: 1;
+  width: calc(100% - 20px);
+  height: calc(100% - 50px);
+  object-fit: contain;
+  opacity: 0.94;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 18px rgba(45, 212, 191, 0.16));
+  pointer-events: none;
+}
+
+.point {
+  position: absolute;
+  z-index: 4;
+  padding: 5px 8px;
+  border: 1px solid rgba(45, 212, 191, 0.28);
+  border-radius: 999px;
+  color: #dffcf7;
+  background: rgba(7, 22, 31, 0.8);
+  font-size: 12px;
+  box-shadow: 0 0 18px rgba(45, 212, 191, 0.16);
+  transform: translate(12px, -50%);
+  transition: left 180ms ease, top 180ms ease;
+  white-space: nowrap;
+}
+
+.point::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--point-color, var(--cyan));
+  box-shadow: 0 0 14px var(--point-color, var(--cyan));
+}
+
+.point.north {
+  left: 31%;
+  top: 36%;
+}
+
+.point.hetao {
+  left: 53%;
+  top: 39%;
+}
+
+.point.anyang {
+  left: 63%;
+  top: 53%;
+}
+
+.mission-ribbon {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 28px;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mission-ribbon span {
+  min-height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(45, 212, 191, 0.18);
+  border-radius: var(--radius);
+  color: #dffcf7;
+  background: rgba(7, 22, 31, 0.72);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.spectral-card {
+  position: absolute;
+  right: 34px;
+  top: 34px;
+  z-index: 6;
+  width: 210px;
+  padding: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: var(--radius);
+  background: rgba(7, 22, 31, 0.72);
+}
+
+.telemetry-panel,
+.coverage-panel {
+  position: absolute;
+  bottom: 82px;
+  z-index: 6;
+  width: min(260px, 24%);
+  padding: 12px 14px;
+  border: 1px solid rgba(45, 212, 191, 0.18);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(180deg, rgba(8, 24, 34, 0.82), rgba(7, 22, 31, 0.66)),
+    radial-gradient(circle at 12% 0, rgba(45, 212, 191, 0.14), transparent 48%);
+  box-shadow: 0 16px 34px rgba(2, 8, 14, 0.26);
+}
+
+.telemetry-panel {
+  left: 28px;
+}
+
+.coverage-panel {
+  right: 28px;
+}
+
+.telemetry-panel span,
+.coverage-panel span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.telemetry-panel strong,
+.coverage-panel strong {
+  display: block;
+  margin-top: 6px;
+  color: #dffcf7;
+  font-size: 15px;
+}
+
+.telemetry-panel em,
+.coverage-panel em {
+  display: block;
+  margin-top: 5px;
+  color: rgba(148, 163, 184, 0.78);
+  font-size: 11px;
+  font-style: normal;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spectral-title {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.spectral-curve {
+  height: 78px;
+  position: relative;
+  margin-top: 10px;
+  border-left: 1px solid rgba(148, 163, 184, 0.18);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.spectral-curve i {
+  position: absolute;
+  bottom: 0;
+  width: 18%;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, var(--cyan), rgba(45, 212, 191, 0.28));
+}
+
+.spectral-curve i:nth-child(1) {
+  left: 6%;
+  height: 22%;
+}
+
+.spectral-curve i:nth-child(2) {
+  left: 26%;
+  height: 34%;
+  background: linear-gradient(180deg, var(--green), rgba(16, 185, 129, 0.25));
+}
+
+.spectral-curve i:nth-child(3) {
+  left: 46%;
+  height: 82%;
+}
+
+.spectral-curve i:nth-child(4) {
+  left: 66%;
+  height: 58%;
+  background: linear-gradient(180deg, var(--blue), rgba(56, 189, 248, 0.24));
+}
+
+.spectral-curve i:nth-child(5) {
+  left: 84%;
+  height: 44%;
+}
+
+.spectral-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 7px;
+  color: rgba(148, 163, 184, 0.78);
+  font-size: 10px;
+}
+
+.login-panel {
+  padding: 34px;
+  align-self: center;
+  min-height: min(760px, calc(100vh - 84px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(45, 212, 191, 0.08), transparent 26%),
+    repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.04) 0 1px, transparent 1px 64px);
+}
+
+.login-title,
+.login-form,
+.login-footnote,
+.login-system-stack {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.login-title h1 {
+  margin: 8px 0 8px;
+  font-size: 26px;
+  line-height: 1.25;
+}
+
+.login-title p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.login-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.login-form label {
+  display: grid;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.login-form input {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  color: var(--text);
+  outline: none;
+  background: rgba(8, 24, 34, 0.86);
+}
+
+.login-form input:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.14);
+}
+
+#loginBtn {
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--radius);
+  color: #061a1a;
+  background: linear-gradient(135deg, var(--cyan), var(--green));
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#loginBtn:hover {
+  filter: brightness(1.06);
+}
+
+.login-status {
+  min-height: 20px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.login-status:empty {
+  display: none;
+}
+
+.login-status.error {
+  color: #fca5a5;
+}
+
+.login-footnote {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.login-footnote span {
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 999px;
+  padding: 5px 9px;
+  color: var(--muted);
+  background: rgba(30, 41, 59, 0.42);
+  font-size: 12px;
+}
+
+.login-system-stack {
+  display: grid;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.login-system-stack div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 12px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: var(--radius);
+  background: rgba(8, 24, 34, 0.56);
+}
+
+.login-system-stack span {
+  color: rgba(148, 163, 184, 0.78);
+  font-size: 11px;
+}
+
+.login-system-stack strong {
+  color: #dffcf7;
+  font-size: 11px;
+  text-align: right;
+}
+
+@media (max-width: 980px) {
+  body {
+    overflow: auto;
+  }
+
+  .page-orbit {
+    width: 980px;
+    height: 980px;
+  }
+
+  .login-shell {
+    grid-template-columns: 1fr;
+    padding: 22px;
+  }
+
+  .login-visual {
+    min-height: 520px;
+    max-height: none;
+  }
+
+  .map-preview {
+    inset: 96px 18px 128px;
+  }
+
+  .spectral-card {
+    display: none;
+  }
+
+  .telemetry-panel,
+  .coverage-panel {
+    width: calc(50% - 28px);
+    bottom: 78px;
+  }
+
+  .satellite-photo {
+    width: 138px;
+    opacity: 0.72;
+  }
+
+  .mission-ribbon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .login-panel {
+    min-height: auto;
+  }
+}
+
+@media (max-height: 760px) and (min-width: 981px) {
+  body {
+    overflow: auto;
+  }
+
+  .login-shell {
+    min-height: auto;
+  }
+
+  .login-visual {
+    min-height: 680px;
+  }
+
+  .login-panel {
+    min-height: 620px;
+  }
+}
